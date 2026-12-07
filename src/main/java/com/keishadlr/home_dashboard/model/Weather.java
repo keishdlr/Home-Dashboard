@@ -1,4 +1,4 @@
-package com.keishadlr.home_dashboard;
+package com.keishadlr.home_dashboard.model;
 
 public class Weather {
 
