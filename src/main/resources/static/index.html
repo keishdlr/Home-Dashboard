@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Dashboard</title>
+
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 40px;
+        }
+
+        #clock {
+            font-size: 5rem;
+            font-weight: bold;
+        }
+
+        #date {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #1f1f1f;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div id="clock"></div>
+<div id="date"></div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h2>Weather</h2>
+        <p id="weather">Loading...</p>
+    </div>
+
+
+    <div class="card">
+        <h2>Alternate Side Parking</h2>
+        <p>Loading...</p>
+    </div>
+
+    <div class="card">
+        <h2>MTA Status</h2>
+        <p>Loading...</p>
+    </div>
+
+    <div class="card">
+        <h2>Calendar</h2>
+        <p>Loading...</p>
+    </div>
+
+</div>
+
+<script>
+    async function loadWeather() {
+    const response = await fetch('/api/weather');
+    const weather = await response.json();
+
+    document.getElementById('weather').innerText =
+    weather. temperature + "°F - " + weather.condition;
+}
+
+    function updateClock() {
+        const now = new Date();
+
+        document.getElementById('clock').innerText =
+            now.toLocaleTimeString();
+
+        document.getElementById('date').innerText =
+            now.toDateString();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    loadWeather();
+</script>
+
+</body>
+</html>
