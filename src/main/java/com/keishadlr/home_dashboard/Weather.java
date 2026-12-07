@@ -1,11 +1,11 @@
 package com.keishadlr.home_dashboard;
 
-public class weather {
+public class Weather {
 
     private int temperature;
     private String condition;
 
-    public weather(int temperature, String condition) {
+    public Weather(int temperature, String condition) {
         this.temperature = temperature;
         this.condition = condition;
     }
